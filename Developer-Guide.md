@@ -74,3 +74,13 @@ In order to release a new version of **IONOS Cloud Docker Machine Driver**, a ne
 - [ ] after the CD workflow is successfully done, create a new release from the new tag, adding the corresponding release notes
 
 Done with the release of a new version of IONOS Cloud Docker Machine Driver! 🎉
+
+# General Recommendations
+
+- [ ] use `feat/fix/doc/test` as prefix for new commits and for names in PRs - this helps keeping a clean history of the commits and on the updates when releasing a new version of the tool;
+- [ ] for PRs, use `squash and merge` option - this helps keeping a clean history of the commits;
+- [ ] for PRs, try to make a PR for a change, not adding multiple changes to the same PR - this helps keeping a transparent history of the updates to the users and other developers as well;
+- [ ] make sure to follow SonarCloud recommendations when possible;
+- [ ] consistency over the code base and documents is highly encouraged.
+ 
+Happy Developing! 🎉
