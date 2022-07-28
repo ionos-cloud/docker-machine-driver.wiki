@@ -1,0 +1,76 @@
+Docker Machine Driver is a 3rd party plugin for Docker/Rancher Machine to manage your containers on the servers on IONOS Cloud.
+
+This page is meant to provide a guideline for developing the **IONOS Cloud Docker Machine Driver**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. :1st_place_medal:
+
+_New proposals are always welcomed in order to improve the Docker Machine Driver!_
+
+# Testing Setup
+
+To install Rancher and Log in to Rancher UI, follow the first 3 steps from [here](https://rancher.com/docs/rancher/v2.5/en/quick-start-guide/deployment/quickstart-manual-setup/).
+
+## First important step
+
+You need to provision a Linux host. Your host can be: a cloud-host virtual machine, an on-prem VM, a bare-metal server. For this step, we will use a VM on IONOS Cloud. In order to create a VM, you can use a docker-machine locally that will act as a remote server for testing:
+
+```bash
+docker-machine --debug create --driver ionoscloud --engine-install-url "https://releases.rancher.com/install-docker/19.03.9.sh" test-machine
+```
+
+_Note_: `docker-machine` is not compatible with the latest docker since it is not actively maintained. That is why it is recommended to use `--engine-install-url` option. Of course, you can use `rancher-machine` directly.
+
+Next step is to enter the Linux host:
+
+```bash
+docker-machine ssh test-machine
+```
+
+## Second important step 
+
+Second important step is to install rancher. In your terminal, after logging into the provisioned Linux host, run:
+
+```bash
+sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.6.4
+```
+
+_Note_: Right now, version 2.6.x of Rancher is **not** currently supported, nor tested.
+
+Use the following command to install specific rancher version:
+
+```bash
+sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.5-head
+```
+
+For debugging purposes, you can use the following commands in the terminal of your provisioned Linux Host:
+
+- list containers:
+
+```bash
+docker ps
+```
+- list logs of a specific container:
+
+```bash
+docker logs CONTAINER_ID
+```
+
+- more commands [here](https://docs.docker.com/engine/reference/commandline/docker/).
+
+## Third important step 
+
+Last important step from the testing setup is to log in to Rancher to begin using the application. After rancher is installed in the provisioned Linux host, you can open a web browser and enter the IP address of your host: `htttps://<SERVER_IP>`.
+
+From this point, you should be able to follow the steps from [our official documentation](https://docs.ionos.com/docker-machine-driver-1/rancher/rancher-cluster#installing-via-the-rancher-ui).
+
+Happy Testing! 🎉
+
+# Release a new version
+
+In order to release a new version of **IONOS Cloud Docker Machine Driver**, a new tag will be created.
+- [ ] from the terminal, make sure you have the `master` branch up to date. Use `git pull`
+- [ ] _note_: it is recommended to update the `docs/changelog.md` file with the new version and merge it (optional step if the documentation is already updated)
+- [ ] it is recommended to use the following commit message when updating `docs/changelog.md` file: "doc: update version MAJOR.MINOR.PATCH" to be able to track the commit history and see where it the release was created and what has been changed since
+- [ ] from the terminal, create a new tag using `git tag` command. (e.g.: `git tag -a "vMAJOR.MINOR.PATCH" -m "IONOS Cloud Docker Machine Driver version MAJOR.MINOR.PATCH"`
+- [ ] push the new tag and a CD workflow will be triggered
+- [ ] after the CD workflow is successfully done, create a new release from the new tag, adding the corresponding release notes
+
+Done with the release of a new version of IONOS Cloud Docker Machine Driver! 🎉
