@@ -56,6 +56,8 @@ Use the following command to install specific rancher version:
 sudo docker run -d --restart=unless-stopped -p 80:80 -p 443:443 --privileged rancher/rancher:v2.5-head
 ```
 
+You can check out specific versions/tags for rancher docker images [here](https://hub.docker.com/r/rancher/rancher/tags).
+
 For debugging purposes, you can use the following commands in the terminal of your provisioned Linux Host:
 
 - list containers:
