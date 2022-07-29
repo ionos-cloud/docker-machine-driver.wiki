@@ -13,7 +13,7 @@ To install Rancher and Log in to Rancher UI, follow the first 3 steps from [here
 You need to provision a Linux host. Your host can be: a cloud-host virtual machine, an on-prem VM, a bare-metal server. For this step, we will use a VM on IONOS Cloud. In order to create a VM, you can use a docker-machine locally that will act as a remote server for testing:
 
 ```bash
-docker-machine --debug create --driver ionoscloud test-machine
+docker-machine create --driver ionoscloud test-machine
 ```
 
 or install a specific version of docker engine from an URL:
@@ -27,7 +27,7 @@ _Note_: `docker-machine` is not compatible with the latest docker since it is no
 Or you can use `rancher-machine` directly:
 
 ```bash
-rancher-machine --debug create --driver ionoscloud test-machine
+rancher-machine create --driver ionoscloud test-machine
 ```
 
 Next step is to enter the Linux host:
@@ -67,6 +67,12 @@ docker ps
 
 ```bash
 docker logs CONTAINER_ID
+```
+
+- kill a specific container:
+
+```bash
+docker kill CONTAINER_ID
 ```
 
 - more commands [here](https://docs.docker.com/engine/reference/commandline/docker/).
