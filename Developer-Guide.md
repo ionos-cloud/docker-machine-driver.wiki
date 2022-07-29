@@ -13,15 +13,31 @@ To install Rancher and Log in to Rancher UI, follow the first 3 steps from [here
 You need to provision a Linux host. Your host can be: a cloud-host virtual machine, an on-prem VM, a bare-metal server. For this step, we will use a VM on IONOS Cloud. In order to create a VM, you can use a docker-machine locally that will act as a remote server for testing:
 
 ```bash
+docker-machine --debug create --driver ionoscloud test-machine
+```
+
+or install a specific version of docker engine from an URL:
+
+```bash
 docker-machine --debug create --driver ionoscloud --engine-install-url "https://releases.rancher.com/install-docker/19.03.9.sh" test-machine
 ```
 
-_Note_: `docker-machine` is not compatible with the latest docker since it is not actively maintained. That is why it is recommended to use `--engine-install-url` option. Of course, you can use `rancher-machine` directly.
+_Note_: `docker-machine` is not compatible with the latest docker since it is not actively maintained. That is why it is recommended to use `--engine-install-url` option. 
+
+Or you can use `rancher-machine` directly:
+
+```bash
+rancher-machine --debug create --driver ionoscloud test-machine
+```
 
 Next step is to enter the Linux host:
 
 ```bash
 docker-machine ssh test-machine
+```
+
+```bash
+rancher-machine ssh test-machine
 ```
 
 ## Second important step 
