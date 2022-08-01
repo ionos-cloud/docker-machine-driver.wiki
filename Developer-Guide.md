@@ -10,7 +10,22 @@ To install Rancher and Log in to Rancher UI, follow the first 3 steps from [here
 
 ## First important step
 
-You need to provision a Linux host. Your host can be: a cloud-host virtual machine, an on-prem VM, a bare-metal server. For this step, we will use a VM on IONOS Cloud. In order to create a VM, you can use a docker-machine locally that will act as a remote server for testing:
+You need to provision a Linux host. Your host can be: a cloud-host virtual machine, an on-prem VM, a bare-metal server. For this step, we will use a VM on IONOS Cloud. In order to create a VM, you can use a docker-machine locally that will act as a remote server for testing.
+
+Set-up credentials:
+
+```bash
+export IONOSCLOUD_USERNAME=
+export IONOSCLOUD_PASSWORD=
+```
+
+or
+
+```bash
+export IONOSCLOUD_TOKEN=
+```
+
+Create docker-machine:
 
 ```bash
 docker-machine create --driver ionoscloud test-machine
@@ -88,6 +103,12 @@ docker kill CONTAINER_ID
 Last important step from the testing setup is to log in to Rancher to begin using the application. After rancher is installed in the provisioned Linux host, you can open a web browser and enter the IP address of your host: `htttps://<SERVER_IP>`.
 
 From this point, you should be able to follow the steps from [our official documentation](https://docs.ionos.com/docker-machine-driver-1/rancher/rancher-cluster#installing-via-the-rancher-ui).
+
+The Download URL (replace version):
+
+```bash
+https://github.com/ionos-cloud/docker-machine-driver/releases/download/v6.0.0/docker-machine-driver-6.0.0-linux-amd64.tar.gz
+```
 
 Happy Testing! 🎉
 
