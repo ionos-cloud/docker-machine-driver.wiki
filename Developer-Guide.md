@@ -104,11 +104,17 @@ Last important step from the testing setup is to log in to Rancher to begin usin
 
 From this point, you should be able to follow the steps from [our official documentation](https://docs.ionos.com/docker-machine-driver-1/rancher/rancher-cluster#installing-via-the-rancher-ui).
 
+1. Install Node Driver;
+
 The Download URL (replace version):
 
 ```bash
 https://github.com/ionos-cloud/docker-machine-driver/releases/download/v6.0.0/docker-machine-driver-6.0.0-linux-amd64.tar.gz
 ```
+
+2. Install Node Template (specify options);
+
+3. Install New Rancher Cluster based on the new template.
 
 Happy Testing! 🎉
 
