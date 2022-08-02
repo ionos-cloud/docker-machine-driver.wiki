@@ -4,6 +4,14 @@ This page is meant to provide a guideline for developing the **IONOS Cloud Docke
 
 _New proposals are always welcomed in order to improve the Docker Machine Driver!_
 
+# Structure of the project
+
+- `ionoscloud.go` - the driver, which contains the options the user can set, the default values for the option, the pre-check or validations on the values set, the create, remove functions;
+- `ionoscloud_test.go` - unit tests for the driver;
+- `utils` - containing the interaction with the SDK Go and the mocks for it;
+- `docs` - containing the official documentation, also displayed on GitBook;
+- `vendor` - containing copies of dependencies.
+
 # Testing Setup
 
 To install Rancher and Log in to Rancher UI, follow the first 3 steps from [here](https://rancher.com/docs/rancher/v2.5/en/quick-start-guide/deployment/quickstart-manual-setup/).
